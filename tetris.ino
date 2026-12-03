@@ -385,7 +385,8 @@ void Display::DrawBoard(Board& board, const Tetromino* const tetromino) {
       if (UpdateCharacter(column, row, board)) {
         const int index{column * Board::Rows() + row};
         display_.createChar(index, characters_[column][row]);
-        display_.setCursor(row, column);
+        // playfield is rotated 180 degrees: right 4 LCD columns, falling right
+        display_.setCursor(15 - row, 1 - column);
         display_.write(uint8_t(index));
       }
     }
@@ -395,7 +396,7 @@ void Display::DrawBoard(Board& board, const Tetromino* const tetromino) {
 }
 
 void Display::PrintScore(const int score) {
-  display_.setCursor(9, 1);
+  display_.setCursor(0, 1);
   display_.print(min(score, 999));
 }
 
@@ -427,10 +428,10 @@ void Display::Start() {
   }
 
   display_.clear();
-  display_.setCursor(4, 0);
-  display_.print("XXXX Score:");
+  display_.setCursor(0, 0);
+  display_.print("Score:  XXXX");
 
-  display_.setCursor(4, 1);
+  display_.setCursor(8, 1);
   display_.print("XXXX");
   PrintScore(0);
 }
@@ -466,14 +467,14 @@ bool Display::UpdateCharacter(const int column, const int row,
   const int y{(Board::Rows() - row - 1) * Board::BlockHeight()};
 
   uint8_t character[8];
-  constexpr uint8_t kPowers[]{1, 2, 4, 8, 16};
+  constexpr uint8_t kPowers[]{16, 8, 4, 2, 1};  // mirrored for 180 degree rotation
 
   for (int i{0}; i < Board::BlockWidth(); ++i) {
     uint8_t value{0};
     for (int j{0}; j < Board::BlockHeight(); ++j) {
       value += board.At(x + i, y + j) * kPowers[j];
     }
-    character[i] = value;
+    character[Board::BlockWidth() - 1 - i] = value;
   }
 
   bool changes{false};
