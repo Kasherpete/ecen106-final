@@ -16,7 +16,7 @@
 constexpr unsigned long kIntroDelay{1000};          // default: 1000
 constexpr unsigned long kGameOverDelay{3000};       // default: 3000
 constexpr unsigned long kActionTimeDelay{150};      // default: 150
-constexpr unsigned long kMoveTimeDelay{350};        // default: 350
+constexpr unsigned long kMoveTimeDelay{500};        // default: 350
 constexpr unsigned long kRapidFallLineDelay{20};    // default: 20
 constexpr unsigned long kClearedLineScoreBonus{5};  // default: 5
 
